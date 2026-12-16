@@ -6,8 +6,22 @@ Hecho para **Android Studio Flamingo 2022.2.1** (AGP 8.0.2, Gradle 8.0, JDK 17) 
 
 ---
 
+## Descargas
+
+| Archivo | Descripción | Enlace |
+|---|---|---|
+| **KOF-MULTIJUGADOR.apk** | App lista para instalar en Android (necesitas instalarla en **los dos** teléfonos para jugar 1 vs 1). | [Descargar APK](https://drive.google.com/file/d/1zxO0l7J4ddWWssapq14xzfaoSdvP3GlJ/view?usp=sharing) |
+| **NeoGeoKOF_multijugador_corregido_v2.zip** | Proyecto completo de Android Studio con el código fuente. | [Descargar proyecto](https://drive.google.com/file/d/1N1yjY1xWLi-Z9l51HX5ZGPsY3sZ5zODE/view?usp=sharing) |
+
+> **¿Por qué no está el proyecto en este repositorio?** No fue posible subirlo aquí por temas de almacenamiento: el proyecto incluye el núcleo del emulador compilado para dos arquitecturas (`libfbneo_libretro_android.so`, de unos 63 MB y 45 MB) y el ZIP completo supera el límite de tamaño de archivos de GitHub. Por eso el código fuente y el APK se comparten mediante los enlaces de Google Drive de arriba. Aquí se publica la documentación del proyecto.
+
+Para instalar el APK, descárgalo en el teléfono y permite *«Instalar apps de origen desconocido»* cuando Android lo pida.
+
+---
+
 ## Índice
 
+0. [Descargas](#descargas)
 1. [Características](#características)
 2. [Capturas de la interfaz](#capturas-de-la-interfaz)
 3. [Arquitectura](#arquitectura)
@@ -157,6 +171,8 @@ Cuando FBNeo pregunta por un botón, `input_state_cb()` responde con la máscara
 ---
 
 ## Compilar el proyecto
+
+Descarga el [proyecto completo](https://drive.google.com/file/d/1N1yjY1xWLi-Z9l51HX5ZGPsY3sZ5zODE/view?usp=sharing) y descomprímelo antes de empezar.
 
 **Requisitos:** Android Studio Flamingo (o superior), JDK 17, **Android SDK**, **NDK `25.1.8937393`** y **CMake `3.22.1`**.
 
