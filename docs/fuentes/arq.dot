@@ -1,0 +1,31 @@
+digraph A {
+  graph [rankdir=TB, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="NeoGeo Player · Arquitectura por capas\n", nodesep=0.35, ranksep=0.6, splines=true, pad=0.4, newrank=true];
+  node [fontname="DejaVu Sans", fontsize=13, shape=box, style="rounded,filled", penwidth=1.4, margin="0.2,0.12"];
+  edge [fontname="DejaVu Sans", fontsize=11, color="#4A5568", penwidth=1.3, arrowsize=0.8];
+
+  subgraph cluster_ui { label="CAPA DE INTERFAZ (Java · hilo principal)"; labeljust=l; fontsize=14; style="rounded,filled"; fillcolor="#EBF4FF"; color="#3182CE";
+    main [label="MainActivity\nbiblioteca · menús · lobby\nciclo de vida · permisos", fillcolor="#BEE3F8", color="#2B6CB0"];
+    touch[label="TouchControls\npalanca · A B C D\nAB · CD · COIN · START", fillcolor="#BEE3F8", color="#2B6CB0"];
+    gl   [label="GameRenderer\nGLSurfaceView · OpenGL ES 2.0\nescala · filtro · recorte", fillcolor="#BEE3F8", color="#2B6CB0"];
+    rom  [label="RomManager\nimporta .zip · BIOS neogeo.zip\nestados · memory card", fillcolor="#BEE3F8", color="#2B6CB0"];
+  }
+  subgraph cluster_net { label="CAPA DE RED (Java)"; labeljust=l; fontsize=14; style="rounded,filled"; fillcolor="#FAF5FF"; color="#805AD5";
+    lobby[label="NetLobby\nanfitrión · búsqueda UDP 7778\nTCP 7777 · Bluetooth RFCOMM", fillcolor="#E9D8FD", color="#6B46C1"];
+    sess [label="NetSession\nsaludo · medición de latencia\nsincronía lockstep por cuadro", fillcolor="#E9D8FD", color="#6B46C1"];
+  }
+  subgraph cluster_emu { label="CAPA DE EMULACIÓN (hilo «emu»)"; labeljust=l; fontsize=14; style="rounded,filled"; fillcolor="#F0FFF4"; color="#38A169";
+    emu  [label="EmuThread\nbucle de cuadros · audio\nsincronización en línea", fillcolor="#C6F6D5", color="#2F855A"];
+    jni  [label="Emu (JNI)\nnativeRunFrame · nativeSetPad\nnativeSaveState · nativeLoadState", fillcolor="#C6F6D5", color="#2F855A"];
+  }
+  subgraph cluster_nat { label="CAPA NATIVA (C · libneoframe.so)"; labeljust=l; fontsize=14; style="rounded,filled"; fillcolor="#FFFAF0"; color="#DD6B20";
+    fe   [label="frontend.c\nfrontend libretro:\nvideo · audio · entrada (2 puertos)", fillcolor="#FEEBC8", color="#C05621"];
+    core [label="FBNeo (libretro)\nlibfbneo_libretro_android.so\narm64-v8a · armeabi-v7a", fillcolor="#FEEBC8", color="#C05621"];
+  }
+  hw [label="HARDWARE\npantalla · altavoz · red Wi-Fi · Bluetooth · mando", shape=box, fillcolor="#2D3748", fontcolor=white, color="#2D3748"];
+
+  main -> touch [dir=both]; main -> gl; main -> rom; main -> lobby; lobby -> sess;
+  main -> emu [label="startGame()"]; sess -> emu [label="botones por cuadro"]; touch -> sess [style=dashed, label="localMask"];
+  emu -> jni -> fe -> core [label=""];
+  emu -> gl [label="submit(video)"]; 
+  fe -> hw [style=dashed]; gl -> hw [style=dashed]; lobby -> hw [style=dashed];
+}
